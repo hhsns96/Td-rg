@@ -15,7 +15,10 @@ window.addEventListener('load', () => {
     antialias: true,
     roundPixels: false,
     scale: {
-      mode: Phaser.Scale.NONE,   // CSS handles scaling via the #game-container transform
+      mode: Phaser.Scale.FIT,
+      autoCenter: Phaser.Scale.CENTER_BOTH,
+      width: CONFIG.CANVAS_WIDTH,
+      height: CONFIG.CANVAS_HEIGHT,
     },
     scene: [
       BootScene,

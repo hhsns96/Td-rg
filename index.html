@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GEM FORGE — TD Roguelite</title>
 
   <!-- Google Fonts -->
@@ -16,28 +16,16 @@
     html, body {
       width: 100%; height: 100%;
       background: #05050f;
-      display: flex; align-items: center; justify-content: center;
       overflow: hidden;
       font-family: 'Exo 2', sans-serif;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     #game-container {
-      position: relative;
-      width: 1280px; height: 720px;
-    }
-
-    /* Phaser canvas fills the container */
-    #game-container canvas {
-      display: block;
-      width: 100% !important;
-      height: 100% !important;
-    }
-
-    /* Responsive CSS scale */
-    @media (max-width: 1300px) {
-      #game-container {
-        transform-origin: top left;
-      }
+      width: 100%;
+      height: 100%;
     }
 
     /* Loading spinner shown before Phaser boots */
@@ -86,20 +74,5 @@
   <script src="js/scenes/UpgradeScene.js"></script>
   <script src="js/scenes/GameOverScene.js"></script>
   <script src="js/main.js"></script>
-
-  <script>
-    // Scale the game container to fit the viewport while keeping 16:9
-    function scaleContainer() {
-      const el = document.getElementById('game-container');
-      const scaleX = window.innerWidth  / 1280;
-      const scaleY = window.innerHeight / 720;
-      const scale  = Math.min(scaleX, scaleY);
-      el.style.transform = `scale(${scale})`;
-      el.style.marginLeft = `${(window.innerWidth  - 1280 * scale) / 2}px`;
-      el.style.marginTop  = `${(window.innerHeight - 720  * scale) / 2}px`;
-    }
-    window.addEventListener('resize', scaleContainer);
-    scaleContainer();
-  </script>
 </body>
 </html>
